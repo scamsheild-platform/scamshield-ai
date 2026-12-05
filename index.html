@@ -2,888 +2,856 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="SCAMSHIELD AI - Learn digital safety, identify scam indicators and improve your cybersecurity awareness.">
+<title>SCAMSHIELD AI | Your Digital Bodyguard</title>
 
-    <title>SCAMSHIELD AI | Stay Alert. Stay Protected.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<meta name="description" content="SCAMSHIELD AI is a cybersecurity learning platform helping students understand online scams, phishing, digital privacy and internet safety.">
-
-<meta name="keywords" content="cybersecurity, scam awareness, phishing protection, online safety, digital learning">
-
-<meta name="author" content="SCAMSHIELD AI">
-
-<meta name="theme-color" content="#0F172A">
-
-<meta property="og:title" content="SCAMSHIELD AI | Learn Smart. Stay Safe.">
-
-<meta property="og:description" content="Learn cybersecurity, identify online scams and build safer digital habits.">
-
-<meta property="og:type" content="website">
-
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css">
-    <meta property="og:image" content="https://scamshield-platform.netlify.app/scamshield-preview.png">
-<meta property="og:url" content="https://scamshield-platform.netlify.app/">
+<style>
+:root {
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --navy:#0f172a;
+  --navy2:#172554;
+  --light:#dbeafe;
+  --bg:#f5f8ff;
+  --white:#fff;
+  --text:#172033;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --green:#059669;
+  --red:#dc2626;
+  --yellow:#d97706;
+  --shadow:0 15px 40px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;line-height:1.25}
+button,input,textarea,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+.section{padding:82px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+.section-head h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px;color:var(--navy)}
+.section-head p,.muted{color:var(--muted)}
+.eyebrow{display:inline-block;color:var(--blue);background:#eff6ff;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 19px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-dark{background:var(--navy);color:white}
+.btn-light{background:#eff6ff;color:var(--blue)}
+.btn-outline{border:1px solid var(--border);background:white;color:var(--navy)}
+.btn-danger{background:#fee2e2;color:#991b1b}
+.btn-small{padding:8px 12px;font-size:13px}
+.full{width:100%}
+.topbar{background:var(--navy);color:#cbd5e1;text-align:center;padding:7px 12px;font-size:12px}
+header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;backdrop-filter:blur(14px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-size:20px;font-weight:800;color:var(--navy)}
+.logo-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0f172a);display:grid;place-items:center;color:white;font-size:21px}
+.logo span:last-child{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;font-weight:700;color:#475569}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;background:white;border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-size:20px}
+.hero{background:radial-gradient(circle at 80% 25%,#1e40af 0,transparent 30%),linear-gradient(120deg,#0f172a,#172554 65%,#1d4ed8);color:white;padding:95px 0 100px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px}
+.hero h1{font-size:clamp(38px,5.5vw,64px);letter-spacing:-2px;margin:15px 0 20px}
+.hero h1 span{color:#93c5fd}
+.hero p{color:#cbd5e1;max-width:610px;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn-light{background:#dbeafe;color:#1e40af}
+.hero-note{font-size:12px!important;margin-top:18px;color:#bfdbfe!important}
+.hero-panel{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:24px;padding:25px;box-shadow:0 25px 70px rgba(0,0,0,.2);backdrop-filter:blur(10px)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#34d399;display:inline-block;margin-right:6px}
+.scan-preview{background:white;color:var(--navy);border-radius:15px;padding:20px}
+.scan-preview small{color:var(--muted);font-weight:700}
+.scan-preview h3{font-size:19px;margin:10px 0}
+.preview-line{height:8px;background:#e2e8f0;border-radius:10px;margin:11px 0}
+.preview-line:nth-child(3){width:75%}
+.preview-line:nth-child(4){width:90%}
+.preview-line:nth-child(5){width:52%}
+.preview-risk{background:#fef3c7;color:#92400e;border-radius:9px;padding:10px;font-size:12px;font-weight:700;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:-32px;position:relative}
+.stat{background:white;border:1px solid var(--border);box-shadow:var(--shadow);border-radius:15px;padding:20px;text-align:center}
+.stat strong{display:block;font-size:27px;color:var(--blue);font-family:Poppins}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:24px;box-shadow:0 5px 20px rgba(15,23,42,.035)}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px);transition:.2s}
+.card-icon{width:49px;height:49px;background:#eff6ff;border-radius:13px;display:grid;place-items:center;font-size:23px;margin-bottom:17px}
+.card h3{font-size:18px;margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.card-link{font-weight:800;font-size:13px;color:var(--blue)}
+.tool-section{background:#eef4ff}
+.tool-box{background:white;border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.tool-box h3{margin-bottom:7px}
+.field-label{font-size:13px;font-weight:800;display:block;margin:17px 0 7px}
+textarea,input,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px;background:#fff;color:var(--text);outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #dbeafe}
+textarea{min-height:130px;resize:vertical}
+.result{display:none;border-radius:12px;padding:16px;margin-top:17px;font-size:14px}
+.result.show{display:block}
+.result.good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.result.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.result.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.result ul{margin:8px 0 0 20px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}
+.lesson-card{border-top:4px solid var(--blue)}
+.lesson-number{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:10px}
+.lesson-content{display:none;margin-top:15px;padding-top:15px;border-top:1px solid var(--border);font-size:14px;color:#475569}
+.lesson-content.open{display:block}
+.lesson-content ul{padding-left:20px;margin:10px 0}
+.course-tag{display:inline-block;background:#eff6ff;color:var(--blue);font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;margin-bottom:13px}
+.premium-tag{background:#fef3c7;color:#92400e}
+.course-card{display:flex;flex-direction:column}
+.course-card .btn{margin-top:auto}
+.dashboard{background:var(--navy);color:white}
+.dashboard .section-head h2{color:white}
+.dashboard .section-head p{color:#cbd5e1}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.dash-card{background:#1e293b;border:1px solid #334155;border-radius:15px;padding:20px}
+.dash-card span{font-size:12px;color:#cbd5e1}
+.dash-card strong{display:block;font-size:29px;color:#93c5fd;margin-top:6px}
+.progress-track{height:10px;background:#334155;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:#60a5fa;border-radius:20px;transition:width .3s}
+.quiz-wrap{max-width:780px;margin:auto;background:white;border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:17px}
+.quiz-question{font-size:21px;margin-bottom:20px}
+.answer-list{display:grid;gap:10px}
+.answer-option{padding:13px 15px;text-align:left;border:1px solid var(--border);background:white;border-radius:10px;color:var(--text);font-weight:600}
+.answer-option:hover{border-color:var(--blue);background:#eff6ff}
+.answer-option.selected{border-color:var(--blue);background:#dbeafe}
+.answer-option.correct{border-color:#10b981;background:#ecfdf5}
+.answer-option.incorrect{border-color:#ef4444;background:#fef2f2}
+.quiz-feedback{padding:13px;border-radius:10px;margin-top:15px;font-size:14px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.quiz-result{text-align:center;padding:20px}
+.quiz-result strong{font-size:48px;color:var(--blue);display:block}
+.teacher-card{background:linear-gradient(135deg,#eff6ff,#fff);border:1px solid #bfdbfe}
+.price-card{position:relative}
+.price{font-size:34px;font-family:Poppins;font-weight:800;margin:15px 0}
+.price-card ul{list-style:none;margin:15px 0 22px}
+.price-card li{padding:7px 0;font-size:13px;color:#475569}
+.price-card li:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
+.featured{border:2px solid var(--blue)}
+.faq-item{border-bottom:1px solid var(--border);padding:17px 0}
+.faq-question{width:100%;border:0;background:none;text-align:left;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;gap:15px}
+.faq-answer{display:none;color:var(--muted);font-size:14px;padding:12px 25px 0 0}
+.faq-answer.open{display:block}
+footer{background:#081225;color:#cbd5e1;padding:55px 0 22px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h3,footer h4{color:white;margin-bottom:14px}
+footer p,footer a{font-size:13px;color:#94a3b8}
+footer a{display:block;margin:8px 0}
+footer a:hover{color:white}
+.footer-bottom{border-top:1px solid #243044;margin-top:35px;padding-top:18px;text-align:center;font-size:12px;color:#64748b}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.7);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:white;border-radius:18px;padding:27px;max-width:600px;width:100%;max-height:90vh;overflow:auto}
+.certificate{border:8px double #2563eb;padding:30px;text-align:center;margin:15px 0;background:#fff}
+.certificate h2{font-size:28px;color:var(--navy);margin:15px 0}
+.certificate .cert-name{font-size:23px;color:var(--blue);font-weight:800;margin:15px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:white;padding:13px 18px;border-radius:10px;z-index:200;display:none;box-shadow:var(--shadow);font-size:13px}
+.toast.show{display:block}
+.hidden{display:none!important}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:15px}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-actions .btn{display:none}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-panel{max-width:500px}
+ .grid-3{grid-template-columns:repeat(2,1fr)}
+ .dash-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .section{padding:60px 0}
+ .hero{padding:65px 0 75px}
+ .hero h1{letter-spacing:-1px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-3,.grid-2{grid-template-columns:1fr}
+ .dash-grid{grid-template-columns:repeat(2,1fr)}
+ .tool-box,.quiz-wrap{padding:19px}
+ .footer-grid{grid-template-columns:1fr}
+ .quiz-question{font-size:18px}
+}
+@media print{
+ body *{visibility:hidden!important}
+ #certificateArea,#certificateArea *{visibility:visible!important}
+ #certificateArea{position:absolute;left:0;top:0;width:100%}
+}
+</style>
 </head>
 
 <body>
-
-    <!-- NAVIGATION -->
-    <header>
-        <nav class="navbar">
-            <a href="#home" class="logo">
-                <img src="logo.svg" alt="SCAMSHIELD AI Logo">
-                <span>SCAMSHIELD AI</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#tools">Security Tools</a></li>
-                <li><a href="#academy">Academy</a></li>
-                <li><a href="#about">About Us</a></li>
-            </ul>
-        </nav>
-    </header>
-
-
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-
-            <p class="hero-tag">YOUR DIGITAL SAFETY PARTNER</p>
-
-            <h1>
-                Stay Alert.<br>
-                Stay Protected.
-            </h1>
-
-            <p>
-                Protect yourself from online scams with intelligent
-                scam detection tools and cybersecurity education.
-            </p>
-
-            <a href="#tools" class="btn">Explore Security Tools</a>
-            <a href="#academy" class="btn">Learn Scam Awareness</a>
-
-        </div>
-    </section>
-
-
-    <!-- SECURITY TOOLS -->
-    <section class="tools-section" id="tools">
-
-        <h2>Our Security Tools</h2>
-
-        <p>
-            Discover suspicious messages, dangerous links and
-            possible online scams.
-        </p>
-
-        <div class="card-container">
-
-            <article class="feature-card">
-                <h3>Message Scanner</h3>
-                <p>
-                    Identify suspicious messages and scam patterns.
-                </p>
-                <a href="#message-scanner">Try Scanner</a>
-            </article>
-
-            <article class="feature-card">
-                <h3>Link Checker</h3>
-                <p>
-                    Learn how to recognise suspicious and potentially
-                    dangerous website links.
-                </p>
-                <a href="#link-checker">Explore Link Checker</a>
-            </article>
-
-            <article class="feature-card">
-                <h3>AI Scam Analysis</h3>
-                <p>
-                    Understand common scam warning signs with
-                    intelligent analysis.
-                </p>
-                <a href="#academy">Learn More</a>
-            </article>
-
-        </div>
-    </section>
-
-
-    <!-- MESSAGE SCANNER -->
-    <section class="scanner-section" id="message-scanner">
-
-        <h2>AI Message Scanner</h2>
-
-        <p>
-            Paste a suspicious message to check for common scam warning signs.
-        </p>
-
-        <textarea
-            id="messageInput"
-            placeholder="Paste your suspicious message here..."
-            rows="6">
-        </textarea>
-
-        <button id="scanButton" type="button">
-            Scan Message
-        </button>
-
-        <div id="scanResult"></div>
-
-        <p>
-            Note: This basic scanner checks keywords. It cannot guarantee
-            whether a message is safe or fraudulent.
-        </p>
-
-    </section>
-
-
-    <!-- LINK CHECKER -->
-    <section class="scanner-section" id="link-checker">
-
-        <h2>Link Checker</h2>
-
-        <p>
-            Learn to inspect links carefully before opening them.
-        </p>
-
-        <p>
-            Never enter passwords, OTPs or banking information on
-            unfamiliar websites.
-        </p>
-
-    </section>
-
-
-    <!-- SCAM AWARENESS ACADEMY -->
-    <section class="academy-section" id="academy">
-
-        <p class="hero-tag">LEARN • IDENTIFY • PROTECT</p>
-
-        <h2>SCAM AWARENESS ACADEMY</h2>
-
-        <h3>Knowledge is Your Best Protection.</h3>
-
-        <p>
-            Learn how online scams work, recognise warning signs,
-            and develop safe digital habits.
-        </p>
-
-<!-- PROFESSIONAL COURSE SECTION -->
-
-<div class="courses-heading">
-    <p class="hero-tag">SCAMSHIELD LEARNING PROGRAMS</p>
-    <h2>Explore Professional Courses</h2>
-    <p>Learn cybersecurity skills through structured courses.</p>
-</div>
-
-<div class="course-container">
-
-    <!-- FREE COURSE 1 -->
-    <article class="course-card">
-        <span class="course-label free">FREE COURSE</span>
-        <h3>Cybersecurity Fundamentals</h3>
-        <p>Begin your journey into digital safety and cybersecurity.</p>
-        <ul>
-            <li>Introduction to Cybersecurity</li>
-            <li>Online Scam Awareness</li>
-            <li>Password Safety</li>
-            <li>Phishing Recognition</li>
-        </ul>
-        <p class="course-price">FREE</p>
-        <a href="#student-learning">Explore Course</a>
-    </article>
-
-    <!-- FREE COURSE 2 -->
-    <article class="course-card">
-        <span class="course-label free">FREE COURSE</span>
-        <h3>Digital Safety Masterclass</h3>
-        <p>Develop safer habits while using the internet.</p>
-        <ul>
-            <li>Social Media Safety</li>
-            <li>Safe Online Payments</li>
-            <li>Privacy Protection</li>
-            <li>Fake Website Awareness</li>
-        </ul>
-        <p class="course-price">FREE</p>
-        <a href="#student-learning">Explore Course</a>
-    </article>
-
-    <!-- PREMIUM COURSE 1 -->
-    <article class="course-card premium">
-        <span class="course-label paid">PREMIUM COURSE</span>
-        <h3>Professional Cybersecurity</h3>
-        <p>A structured learning program for deeper cybersecurity knowledge.</p>
-        <ul>
-            <li>Security Concepts</li>
-            <li>Threat Awareness</li>
-            <li>Security Risk Assessment</li>
-            <li>Practical Safety Projects</li>
-        </ul>
-        <p class="course-price">PAID COURSE</p>
-        <a href="#premium-info">View Course</a>
-    </article>
-
-    <!-- PREMIUM COURSE 2 -->
-    <article class="course-card premium">
-        <span class="course-label paid">PREMIUM COURSE</span>
-        <h3>Advanced Scam Investigation</h3>
-        <p>Learn how to recognise, document and report suspicious online activity.</p>
-        <ul>
-            <li>Scam Pattern Analysis</li>
-            <li>Fraud Prevention</li>
-            <li>Digital Evidence Awareness</li>
-            <li>Incident Reporting</li>
-        </ul>
-        <p class="course-price">PAID COURSE</p>
-        <a href="#premium-info">View Course</a>
-    </article>
-
-</div>
-
-<!-- STUDENT DASHBOARD -->
-<!-- STUDENT LEARNING CENTRE -->
-<section class="student-learning-section" id="student-learning">
-
-    <h2>Student Learning Centre</h2>
-
-    <p>Build your digital safety knowledge with these learning topics.</p>
-
-    <div class="card-container">
-
-        <article class="feature-card">
-            <h3>Phishing Awareness</h3>
-            <p>Understand phishing messages and learn how to recognise suspicious emails.</p>
-        </article>
-
-        <article class="feature-card">
-            <h3>Fake Websites</h3>
-            <p>Learn how to identify suspicious websites and misleading links.</p>
-        </article>
-
-        <article class="feature-card">
-            <h3>Online Fraud</h3>
-            <p>Understand common online fraud methods and how to stay protected.</p>
-        </article>
-
-        <article class="feature-card">
-            <h3>Social Media Safety</h3>
-            <p>Learn how to protect your privacy and stay safe on social platforms.</p>
-        </article>
-
-    </div>
-    <!-- STUDENT LESSON CONTENT -->
-
-<div class="academy-content" id="lesson-scams">
-    <article class="academy-content professional-lesson" id="lesson-scams">
-
-    <div class="lesson-header">
-        <span class="lesson-category">CYBERSECURITY FUNDAMENTALS</span>
-        <h2>Understanding Online Scams</h2>
-        <p>Learn how digital scams operate, why people fall for them, and how to recognise warning signs before taking action.</p>
-
-        <div class="lesson-meta">
-            <span>📘 Beginner Level</span>
-            <span>⏱ 15 Minutes</span>
-            <span>🎓 Learning Module 01</span>
-        </div>
-    </div>
-
-    <div class="lesson-body">
-
-        <div class="lesson-objectives">
-            <h3>What You Will Learn</h3>
-            <ul>
-                <li>Understand the meaning of an online scam.</li>
-                <li>Recognise common scam categories.</li>
-                <li>Identify psychological manipulation tactics.</li>
-                <li>Learn how to respond to suspicious activity.</li>
-            </ul>
-        </div>
-
-        <h3>01. What Are Online Scams?</h3>
-        <p>
-            Online scams are deceptive activities carried out through
-            digital platforms to trick people into sharing information,
-            transferring money, or taking actions that benefit scammers.
-        </p>
-
-        <h3>02. Common Scam Categories</h3>
-
-        <div class="lesson-topic-grid">
-
-            <div class="lesson-topic-card">
-                <h4>Phishing Scams</h4>
-                <p>Fake messages that imitate trusted organisations to obtain sensitive information.</p>
-            </div>
-
-            <div class="lesson-topic-card">
-                <h4>Shopping Scams</h4>
-                <p>Fraudulent stores or sellers that advertise products or offers deceptively.</p>
-            </div>
-
-            <div class="lesson-topic-card">
-                <h4>Prize Scams</h4>
-                <p>False claims that someone has won a prize they never entered to win.</p>
-            </div>
-
-            <div class="lesson-topic-card">
-                <h4>Impersonation Scams</h4>
-                <p>People pretending to represent a company, institution, or someone you know.</p>
-            </div>
-
-        </div>
-
-        <div class="lesson-example">
-            <span>REAL-WORLD EXAMPLE</span>
-            <h3>The Unexpected Prize Message</h3>
-            <p>
-                Imagine receiving a message claiming that you have won
-                an expensive smartphone, even though you never entered
-                a competition.
-            </p>
-            <p>
-                The message asks you to provide personal details to
-                claim the prize. This is a warning sign that should
-                make you stop and verify the offer independently.
-            </p>
-        </div>
-
-        <h3>03. Essential Protection Strategies</h3>
-        <ul>
-            <li>Verify unexpected offers through official sources.</li>
-            <li>Never share passwords, OTPs, or banking PINs.</li>
-            <li>Do not rush into decisions because of urgent messages.</li>
-            <li>Discuss suspicious requests with a trusted adult.</li>
-            <li>Report suspected fraud through appropriate official channels.</li>
-        </ul>
-
-        <div class="lesson-takeaway">
-            <h3>Key Takeaway</h3>
-            <p>
-                Stay alert, verify information, and think before
-                you click, share, or pay.
-            </p>
-        </div>
-
-    </div>
-
-</article>
-</div>
-
-<div class="academy-content" id="lesson-phishing">
-    <h3>How to Identify Phishing Messages</h3>
-    <p>Phishing messages pretend to come from trusted organisations to steal personal information.</p>
-    <ul>
-        <li>Check who sent the message.</li>
-        <li>Be careful with unexpected links.</li>
-        <li>Watch for urgent requests.</li>
-        <li>Never share your OTP or password.</li>
-    </ul>
-    <p><strong>Safety Tip:</strong> Contact the organisation through its official website.</p>
-</div>
-
-<div class="academy-content" id="lesson-websites">
-    <h3>Fake Websites and Suspicious Links</h3>
-    <p>Some websites imitate genuine websites to mislead visitors.</p>
-    <ul>
-        <li>Check the website address carefully.</li>
-        <li>Look for unusual spelling or domain names.</li>
-        <li>Avoid unfamiliar payment pages.</li>
-    </ul>
-    <p><strong>Safety Tip:</strong> Use trusted bookmarks or official apps.</p>
-</div>
-
-<div class="academy-content" id="lesson-social">
-    <h3>Social Media Safety</h3>
-    <p>Protect your identity and privacy while using social media.</p>
-    <ul>
-        <li>Use strong passwords.</li>
-        <li>Keep your account private when appropriate.</li>
-        <li>Avoid suspicious friend requests.</li>
-        <li>Think before sharing photos or information.</li>
-    </ul>
-    <p><strong>Safety Tip:</strong> Never share private information with strangers.</p>
-</div>
-
-<div class="academy-content" id="lesson-privacy">
-    <h3>Protecting Personal Information</h3>
-    <p>Personal information includes details that can identify or contact you.</p>
-    <ul>
-        <li>Keep passwords private.</li>
-        <li>Do not share your home address publicly.</li>
-        <li>Review app privacy permissions.</li>
-        <li>Use two-factor authentication.</li>
-    </ul>
-    <p><strong>Safety Tip:</strong> Share personal details only when necessary and with trusted services.</p>
-</div>
-
-<div class="academy-content" id="lesson-payments">
-    <h3>Safe Online Payments</h3>
-    <p>Online payments should be made carefully through trusted services.</p>
-    <ul>
-        <li>Verify the receiver before paying.</li>
-        <li>Never reveal your UPI PIN or OTP.</li>
-        <li>Check payment details before confirming.</li>
-        <li>Keep transaction records.</li>
-    </ul>
-    <p><strong>Safety Tip:</strong> If a payment request seems suspicious, stop and verify it.</p>
-</div>
-
-<!-- SCAMSHIELD AI - CYBERSECURITY ASSESSMENT -->
-
-<section class="cyber-quiz-section" id="cyber-quiz">
-
-    <div class="quiz-heading">
-        <span class="quiz-eyebrow">SCAMSHIELD AI ACADEMY</span>
-        <h2>Cybersecurity Knowledge Assessment</h2>
-        <p>Test your understanding of online scams, phishing, digital privacy and safe online practices.</p>
-    </div>
-
-    <div class="quiz-overview">
-        <div class="quiz-stat">
-            <span>QUESTIONS</span>
-            <strong>10</strong>
-        </div>
-        <div class="quiz-stat">
-            <span>DIFFICULTY</span>
-            <strong>Beginner</strong>
-        </div>
-        <div class="quiz-stat">
-            <span>PASS MARK</span>
-            <strong>60%</strong>
-        </div>
-    </div>
-
-    <div class="quiz-card">
-
-        <div class="quiz-progress">
-            <div class="quiz-progress-info">
-                <span>Assessment Questions</span>
-                <span>01 / 10</span>
-            </div>
-            <div class="quiz-progress-track">
-                <div class="quiz-progress-fill"></div>
-            </div>
-        </div>
-
-        <div class="quiz-question">
-            <span class="question-number">QUESTION 01</span>
-            <h3>What should you do if an unknown person asks for your OTP?</h3>
-
-            <div class="quiz-options">
-                <label class="quiz-option">
-                    <input type="radio" name="q1" value="a">
-                    <span>Share it if they sound trustworthy</span>
-                </label>
-
-                <label class="quiz-option">
-                    <input type="radio" name="q1" value="b">
-                    <span>Never share it with anyone</span>
-                </label>
-
-                <label class="quiz-option">
-                    <input type="radio" name="q1" value="c">
-                    <span>Send it through social media</span>
-                </label>
-
-                <label class="quiz-option">
-                    <input type="radio" name="q1" value="d">
-                    <span>Share it after receiving a call</span>
-                </label>
-            </div>
-        </div>
-
-        <div class="quiz-actions">
-            <span class="quiz-hint">Select one answer to continue.</span>
-            <button type="button" id="startQuizButton">
-                Start Assessment →
-            </button>
-        </div>
-
-        <div id="quizResult" aria-live="polite"></div>
-
-    </div>
-
-    <div class="quiz-footer">
-        <p>SCAMSHIELD AI • Learn Smart. Stay Safe. Stay Protected.</p>
-    </div>
-
+<div class="topbar">Stay alert. Think before you click. Protect your digital life.</div>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo"><span class="logo-mark">🛡</span>SCAM<span>SHIELD AI</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#tools">Security Tools</a>
+   <a href="#academy">Academy</a>
+   <a href="#quiz">Quiz</a>
+   <a href="#dashboard">Dashboard</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#about">About</a>
+  </nav>
+  <div class="nav-actions">
+   <a class="btn btn-primary btn-small" href="#tools">Start Scanning →</a>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow" style="background:#1e3a8a;color:#bfdbfe">DIGITAL SAFETY STARTS HERE</span>
+   <h1>Your Digital <span>Bodyguard.</span></h1>
+   <p>Understand online threats, identify suspicious messages and links, and build smarter digital safety habits with SCAMSHIELD AI.</p>
+   <div class="hero-actions">
+    <a class="btn btn-light" href="#tools">Explore Security Tools →</a>
+    <a class="btn btn-outline" style="background:transparent;color:white;border-color:#64748b" href="#academy">Start Learning</a>
+   </div>
+   <p class="hero-note">Educational security tools. Always verify important messages through official channels.</p>
+  </div>
+  <div class="hero-panel">
+   <div class="panel-top"><strong>🛡 SCAMSHIELD SECURITY</strong><span style="font-size:12px"><i class="status-dot"></i> Ready</span></div>
+   <div class="scan-preview">
+    <small>SECURITY AWARENESS</small>
+    <h3>Think before you trust.</h3>
+    <div class="preview-line"></div><div class="preview-line"></div><div class="preview-line"></div>
+    <div class="preview-risk">⚠ Learn to recognise suspicious requests and links.</div>
+   </div>
+   <p style="font-size:12px;color:#cbd5e1;margin-top:17px">Learn • Analyse • Stay Protected</p>
+  </div>
+ </div>
 </section>
 
-</section>
-<section class="student-dashboard"<section id="student-dashboard"></section>
-
-    <div class="dashboard-heading">
-        <span>YOUR LEARNING SPACE</span>
-        <h2>Student Dashboard</h2>
-        <p>Learn. Practice. Improve. Achieve.</p>
-    </div>
-
-    <div class="dashboard-stats">
-
-        <div class="stat-card">
-            <h3>04</h3>
-            <p>My Courses</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>02</h3>
-            <p>Completed Courses</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>08</h3>
-            <p>Lessons Completed</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>02</h3>
-            <p>Achievements</p>
-        </div>
-
-    </div>
-
-    <h3 class="dashboard-subtitle">Continue Learning</h3>
-
-    <div class="dashboard-course">
-
-        <div>
-            <span class="dashboard-tag">FREE COURSE</span>
-            <h3>Cybersecurity Fundamentals</h3>
-            <p>Learn the basics of online security and scam awareness.</p>
-        </div>
-
-        <div class="progress-area">
-            <p>Course Progress: 60%</p>
-            <div class="progress-bar">
-                <div class="progress-fill"></div>
-            </div>
-            <a href="#student-learning">Continue Learning →</a>
-        </div>
-
-    </div>
-
-    <div class="dashboard-course">
-
-        <div>
-            <span class="dashboard-tag purple">FREE COURSE</span>
-            <h3>Digital Safety Masterclass</h3>
-            <p>Develop smart and safe digital habits.</p>
-        </div>
-
-        <div class="progress-area">
-            <p>Course Progress: 25%</p>
-            <div class="progress-bar">
-                <div class="progress-fill second"></div>
-            </div>
-            <a href="#student-learning">Continue Learning →</a>
-        </div>
-
-    </div>
-
-    <div class="dashboard-achievements">
-        <h3>My Achievements 🏆</h3>
-        <p>Complete courses and quizzes to earn achievements.</p>
-        <div class="achievement-item">
-            🎯 First Learning Step
-        </div>
-        <div class="achievement-item">
-            🛡️ Scam Awareness Explorer
-        </div>
-    </div>
-
-<!-- STUDENT QUIZ PERFORMANCE -->
-
-<div class="dashboard-course quiz-performance">
-
-    <h3>Cybersecurity Assessment Performance</h3>
-
-    <div class="dashboard-stats">
-
-        <div class="dashboard-stat">
-            <span>Quiz Attempts</span>
-            <h3 id="quizAttempts">0</h3>
-        </div>
-
-        <div class="dashboard-stat">
-            <span>Highest Score</span>
-            <h3 id="quizBestScore">0%</h3>
-        </div>
-
-        <div class="dashboard-stat">
-            <span>Latest Score</span>
-            <h3 id="quizLatestScore">Not attempted</h3>
-        </div>
-
-    </div>
-
-    <p id="quizProgressMessage">
-        Complete your first assessment to track your performance.
-    </p>
-
+<div class="container stats">
+ <div class="stat"><strong>24/7</strong><span>Learn anytime</span></div>
+ <div class="stat"><strong>3</strong><span>Security tools</span></div>
+ <div class="stat"><strong>10+</strong><span>Learning topics</span></div>
+ <div class="stat"><strong>Free</strong><span>Learning resources</span></div>
 </div>
 
+<section class="section" id="features">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">WHAT WE OFFER</span>
+   <h2>Your first step towards safer internet use</h2>
+   <p>Explore tools and educational resources designed to improve your online awareness.</p>
+  </div>
+  <div class="grid-3">
+   <article class="card"><div class="card-icon">🔎</div><h3>Message Scanner</h3><p>Check messages for suspicious language, pressure tactics and common scam indicators.</p><a class="card-link" href="#messageScanner">Open Scanner →</a></article>
+   <article class="card"><div class="card-icon">🔗</div><h3>Link Checker</h3><p>Inspect a URL for common warning signs such as unusual domains and misleading formatting.</p><a class="card-link" href="#linkChecker">Check a Link →</a></article>
+   <article class="card"><div class="card-icon">🧠</div><h3>Scam Awareness Analysis</h3><p>Learn why certain words and situations may be warning signs of online fraud.</p><a class="card-link" href="#messageScanner">Explore Analysis →</a></article>
+  </div>
+ </div>
 </section>
 
-<!-- PROFESSIONAL COURSE LEARNING PAGE -->
+<section class="section tool-section" id="tools">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">SECURITY TOOLKIT</span>
+   <h2>Check before you trust</h2>
+   <p>Use these educational tools to identify warning signs. Never enter passwords, OTPs, bank details or other private information.</p>
+  </div>
+  <div class="grid-2">
+   <div class="tool-box" id="messageScanner">
+    <div class="card-icon">💬</div>
+    <h3>Message Scam Scanner</h3>
+    <p class="muted" style="font-size:13px">Paste a suspicious message to check for common scam indicators.</p>
+    <label class="field-label" for="messageInput">Message to analyse</label>
+    <textarea id="messageInput" maxlength="5000" placeholder="Example: Your account will be blocked. Click this link immediately to verify your details..."></textarea>
+    <button class="btn btn-primary full" id="scanMessageBtn" style="margin-top:13px">Analyse Message</button>
+    <div class="result" id="messageResult" aria-live="polite"></div>
+    <p class="notice">This is a local educational pattern checker, not a real AI or a guarantee that a message is safe.</p>
+   </div>
 
-<section class="learning-page" id="course-learning">
-
-    <div class="learning-header">
-        <span>SCAMSHIELD AI ACADEMY</span>
-        <h2>Cybersecurity Fundamentals</h2>
-        <p>Your journey towards digital safety starts here.</p>
-    </div>
-
-    <div class="learning-layout">
-
-        <!-- LESSON SIDEBAR -->
-
-        <aside class="lesson-sidebar">
-            <h3>Course Contents</h3>
-
-            <div class="lesson-item active">
-                <span>01</span>
-                Introduction to Cybersecurity
-            </div>
-
-            <div class="lesson-item">
-                <span>02</span>
-                Understanding Online Scams
-            </div>
-
-            <div class="lesson-item">
-                <span>03</span>
-                Phishing Awareness
-            </div>
-
-            <div class="lesson-item">
-                <span>04</span>
-                Password Protection
-            </div>
-
-            <div class="lesson-item">
-                <span>05</span>
-                Digital Safety Quiz
-            </div>
-        </aside>
-
-        <!-- LESSON CONTENT -->
-
-        <div class="lesson-content">
-
-            <span class="lesson-badge">LESSON 01</span>
-
-            <h2>Introduction to Cybersecurity</h2>
-
-            <div class="lesson-video">
-                <div>
-                    <span>▶</span>
-                    <p>Video Lesson Coming Soon</p>
-                </div>
-            </div>
-
-            <h3>What is Cybersecurity?</h3>
-
-            <p>
-                Cybersecurity is the practice of protecting computers,
-                networks, devices and personal information from
-                digital threats.
-            </p>
-
-            <h3>Why is it Important?</h3>
-
-            <ul>
-                <li>Protects personal information.</li>
-                <li>Helps prevent online scams.</li>
-                <li>Keeps accounts more secure.</li>
-                <li>Promotes safe internet usage.</li>
-            </ul>
-
-            <div class="lesson-tip">
-                <strong>SCAMSHIELD TIP</strong>
-                <p>
-                    Never share your OTP, passwords or sensitive
-                    banking information with strangers.
-                </p>
-            </div>
-
-            <div class="lesson-actions">
-                <button type="button">Previous Lesson</button>
-                <button type="button">Next Lesson →</button>
-            </div>
-
-        </div>
-
-    </div>
-
+   <div class="tool-box" id="linkChecker">
+    <div class="card-icon">🌐</div>
+    <h3>Suspicious Link Checker</h3>
+    <p class="muted" style="font-size:13px">Inspect a link for common URL warning signs.</p>
+    <label class="field-label" for="urlInput">Website URL</label>
+    <input id="urlInput" type="text" maxlength="2000" placeholder="https://example.com">
+    <button class="btn btn-primary full" id="checkUrlBtn" style="margin-top:13px">Check URL</button>
+    <div class="result" id="urlResult" aria-live="polite"></div>
+    <p class="notice">This does not contact the website or check live threat-intelligence databases. Do not open suspicious links to test them.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
-<div class="premium-info" id="premium-info">
-    <h3>Unlock Premium Learning</h3>
-    <p>
-        Premium courses will include structured lessons,
-        learning projects, assessments and certificates.
-    </p>
-    <p>Pricing and enrollment will be available soon.</p>
+<section class="section" id="academy">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">SCAMSHIELD ACADEMY</span>
+   <h2>Knowledge is your strongest protection</h2>
+   <p>Learn essential digital safety concepts through structured courses and practical lessons.</p>
+  </div>
+  <div class="grid-2">
+   <article class="card course-card">
+    <span class="course-tag">FREE COURSE</span><div class="card-icon">🛡️</div>
+    <h3>Cybersecurity Fundamentals</h3>
+    <p>Understand online threats, strong passwords, phishing, privacy and safe browsing.</p>
+    <ul class="muted" style="font-size:13px;padding-left:18px;margin-bottom:18px">
+     <li>Introduction to cybersecurity</li><li>Password and account safety</li><li>Phishing awareness</li><li>Safe internet habits</li>
+    </ul>
+    <button class="btn btn-primary full" onclick="openLesson('lesson1')">Start Free Learning</button>
+   </article>
+   <article class="card course-card">
+    <span class="course-tag">FREE COURSE</span><div class="card-icon">🌐</div>
+    <h3>Digital Safety Masterclass</h3>
+    <p>Learn to protect your privacy, identify suspicious websites and use social media responsibly.</p>
+    <ul class="muted" style="font-size:13px;padding-left:18px;margin-bottom:18px">
+     <li>Digital footprint</li><li>Social media safety</li><li>Fake websites</li><li>Online communication</li>
+    </ul>
+    <button class="btn btn-primary full" onclick="openLesson('lesson5')">Start Free Learning</button>
+   </article>
+   <article class="card course-card">
+    <span class="course-tag premium-tag">PREMIUM · COMING SOON</span><div class="card-icon">🔬</div>
+    <h3>Professional Cybersecurity</h3>
+    <p>A planned advanced learning pathway with guided topics, projects and assessments.</p>
+    <button class="btn btn-outline full" disabled>Coming Soon</button>
+   </article>
+   <article class="card course-card">
+    <span class="course-tag premium-tag">PREMIUM · COMING SOON</span><div class="card-icon">🕵️</div>
+    <h3>Advanced Scam Investigation</h3>
+    <p>A planned course about investigating online fraud indicators and reporting suspicious activity responsibly.</p>
+    <button class="btn btn-outline full" disabled>Coming Soon</button>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section tool-section" id="lessons">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">STUDENT LEARNING CENTRE</span>
+   <h2>Learn digital safety step by step</h2>
+   <p>Explore these short lessons, then test your understanding in the quiz.</p>
+  </div>
+  <div class="grid-3" id="lessonGrid">
+   <article class="card lesson-card"><div class="lesson-number">LESSON 01</div><h3>What is Cybersecurity?</h3><p>Learn how digital information and devices are protected.</p><button class="btn btn-light btn-small" onclick="toggleLesson('lesson1')">Read Lesson</button><div class="lesson-content" id="lesson1">Cybersecurity means protecting devices, networks, accounts and information from digital threats. Good habits include using updates, protecting accounts and checking information before sharing it.<ul><li>Use trusted software.</li><li>Keep devices updated.</li><li>Protect private information.</li></ul><button class="btn btn-primary btn-small" onclick="completeLesson(1)">Mark Complete</button></div></article>
+   <article class="card lesson-card"><div class="lesson-number">LESSON 02</div><h3>Phishing Awareness</h3><p>Understand messages designed to trick people.</p><button class="btn btn-light btn-small" onclick="toggleLesson('lesson2')">Read Lesson</button><div class="lesson-content" id="lesson2">Phishing is a dishonest attempt to obtain information by pretending to be a trusted person or organisation. Be careful with unexpected messages, urgent requests and links.<ul><li>Check the sender independently.</li><li>Do not share OTPs.</li><li>Visit official websites directly.</li></ul><button class="btn btn-primary btn-small" onclick="completeLesson(2)">Mark Complete</button></div></article>
+   <article class="card lesson-card"><div class="lesson-number">LESSON 03</div><h3>Password Safety</h3><p>Build safer account protection habits.</p><button class="btn btn-light btn-small" onclick="toggleLesson('lesson3')">Read Lesson</button><div class="lesson-content" id="lesson3">Use long, unique passwords for different accounts. A password manager can help you manage them. Enable multi-factor authentication when available, and never share login codes.<ul><li>Avoid reused passwords.</li><li>Keep recovery details secure.</li><li>Use multi-factor authentication.</li></ul><button class="btn btn-primary btn-small" onclick="completeLesson(3)">Mark Complete</button></div></article>
+   <article class="card lesson-card"><div class="lesson-number">LESSON 04</div><h3>Fake Websites</h3><p>Recognise suspicious website indicators.</p><button class="btn btn-light btn-small" onclick="toggleLesson('lesson4')">Read Lesson</button><div class="lesson-content" id="lesson4">Fraudulent websites may imitate trusted brands. Look carefully at the domain name, spelling, unexpected payment requests and contact details. A padlock alone does not prove a website is trustworthy.<ul><li>Check the exact domain.</li><li>Use official bookmarks.</li><li>Be cautious with unusual payment requests.</li></ul><button class="btn btn-primary btn-small" onclick="completeLesson(4)">Mark Complete</button></div></article>
+   <article class="card lesson-card"><div class="lesson-number">LESSON 05</div><h3>Social Media Safety</h3><p>Protect your identity and digital footprint.</p><button class="btn btn-light btn-small" onclick="toggleLesson('lesson5')">Read Lesson</button><div class="lesson-content" id="lesson5">A digital footprint is the trail of information you leave online. Review privacy settings, think before posting and avoid sharing personal details with unknown accounts.<ul><li>Limit public personal information.</li><li>Review account privacy settings.</li><li>Report suspicious profiles.</li></ul><button class="btn btn-primary btn-small" onclick="completeLesson(5)">Mark Complete</button></div></article>
+   <article class="card lesson-card"><div class="lesson-number">LESSON 06</div><h3>Reporting Online Scams</h3><p>Learn what to do if you encounter fraud.</p><button class="btn btn-light btn-small" onclick="toggleLesson('lesson6')">Read Lesson</button><div class="lesson-content" id="lesson6">If you encounter suspected fraud, stop communicating with the suspicious contact, do not send more information or money, preserve relevant evidence and report it through official channels. In India, the National Cyber Crime Reporting Portal is cybercrime.gov.in. For urgent financial cyber fraud, call 1930.<ul><li>Contact your bank through its official channel if money or account access is involved.</li><li>Change compromised passwords using the official service.</li><li>Report suspicious activity.</li></ul><button class="btn btn-primary btn-small" onclick="completeLesson(6)">Mark Complete</button></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">PRACTICE & ASSESSMENT</span>
+   <h2>Test your cyber safety knowledge</h2>
+   <p>Each attempt selects 10 questions from the question bank. Your score and attempts are saved in this browser.</p>
+  </div>
+  <div class="quiz-wrap">
+   <div id="quizStart">
+    <div class="card-icon">📝</div><h3>Cyber Safety Challenge</h3>
+    <p class="muted" style="margin:10px 0 20px">Answer 10 multiple-choice questions. Read the feedback after each answer and learn from mistakes.</p>
+    <button class="btn btn-primary" id="startQuizBtn">Start Quiz →</button>
+   </div>
+   <div id="quizPlay" class="hidden">
+    <div class="quiz-meta"><span id="questionCount">Question 1 of 10</span><span id="quizScore">Score: 0</span></div>
+    <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+    <h3 class="quiz-question" id="questionText"></h3>
+    <div class="answer-list" id="answerList"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-controls"><button class="btn btn-outline" id="quitQuizBtn">Exit</button><button class="btn btn-primary" id="nextQuestionBtn" disabled>Next Question →</button></div>
+   </div>
+   <div id="quizFinished" class="hidden quiz-result">
+    <div class="card-icon" style="margin:auto">🏆</div><h3>Quiz Completed!</h3><strong id="finalScore">0/10</strong>
+    <p id="finalMessage" class="muted"></p>
+    <button class="btn btn-primary" id="retryQuizBtn">Try Another Quiz</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section dashboard" id="dashboard">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow" style="background:#1e3a8a;color:#bfdbfe">YOUR LEARNING</span><h2>Student Dashboard</h2><p>Your learning progress on this device.</p></div>
+  <div class="dash-grid">
+   <div class="dash-card"><span>Quiz Attempts</span><strong id="dashAttempts">0</strong></div>
+   <div class="dash-card"><span>Best Score</span><strong id="dashBest">0/10</strong></div>
+   <div class="dash-card"><span>Lessons Completed</span><strong id="dashLessons">0/6</strong></div>
+   <div class="dash-card"><span>Average Score</span><strong id="dashAverage">0%</strong></div>
+  </div>
+  <div class="dash-card" style="margin-top:18px">
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong style="font-size:16px">Learning progress</strong><span id="progressLabel">0% completed</span></div>
+   <div class="progress-track"><div class="progress-fill" id="learningProgress"></div></div>
+   <p style="font-size:12px;color:#cbd5e1">Progress is stored locally in your current browser. It is not synced to an account or another device.</p>
+  </div>
+  <div class="dash-card" style="margin-top:18px">
+   <h3 style="font-size:17px">Recent quiz attempts</h3>
+   <div id="quizHistory" style="margin-top:12px;font-size:13px;color:#cbd5e1">No attempts yet. Take a quiz to see your results here.</div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn btn-light" onclick="openCertificate()">View Learning Certificate</button>
+   <button class="btn btn-outline" onclick="resetProgress()">Reset My Progress</button>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="teacher">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">FOR EDUCATORS</span><h2>Teacher Resource Centre</h2><p>Starter resources for classroom digital safety awareness.</p></div>
+  <div class="grid-3">
+   <article class="card teacher-card"><div class="card-icon">📚</div><h3>Lesson Planning</h3><p>Use the six learning topics as a starting point for classroom discussions.</p><a href="#lessons" class="card-link">Explore Lessons →</a></article>
+   <article class="card teacher-card"><div class="card-icon">🧩</div><h3>Knowledge Assessment</h3><p>Invite learners to complete the cyber safety quiz and discuss the explanations.</p><a href="#quiz" class="card-link">Open Quiz →</a></article>
+   <article class="card teacher-card"><div class="card-icon">💡</div><h3>Classroom Activities</h3><p>Discuss suspicious messages, privacy choices and safe online behaviour using fictional examples.</p><a href="#faq" class="card-link">Read Guidance →</a></article>
+  </div>
+  <p class="notice" style="text-align:center;margin-top:18px">This is a public resource area, not a secure teacher login or student-management system. Those features require a backend.</p>
+ </div>
+</section>
+
+<section class="section tool-section" id="pricing">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">PLANS & ACCESS</span><h2>Choose your learning path</h2><p>Start with free digital safety education. Advanced plans are planned for a future release.</p></div>
+  <div class="grid-3">
+   <article class="card price-card"><span class="course-tag">FREE</span><h3>Starter</h3><div class="price">₹0</div><p class="muted">For anyone beginning their digital safety journey.</p><ul><li>Message scanner demo</li><li>Link checker demo</li><li>Free learning lessons</li><li>Practice quiz</li><li>Local progress tracking</li></ul><a href="#tools" class="btn btn-primary full">Get Started</a></article>
+   <article class="card price-card featured"><span class="course-tag premium-tag">COMING SOON</span><h3>Premium</h3><div class="price">Coming soon</div><p class="muted">Planned advanced learning experience.</p><ul><li>Advanced course content</li><li>Structured learning projects</li><li>Additional assessments</li><li>Learning resources</li><li>Course completion tracking</li></ul><button class="btn btn-outline full" disabled>Not Available Yet</button></article>
+   <article class="card price-card"><span class="course-tag premium-tag">PLANNED</span><h3>Schools</h3><div class="price">Contact soon</div><p class="muted">A planned option for organised educational use.</p><ul><li>Teacher accounts</li><li>Classroom management</li><li>Student progress reports</li><li>School learning resources</li><li>Administrative controls</li></ul><button class="btn btn-outline full" disabled>Coming Soon</button></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">ABOUT SCAMSHIELD AI</span><h2>Building a safer digital future</h2><p>SCAMSHIELD AI is a digital safety awareness project designed to help people recognise suspicious online behaviour and learn safer internet habits.</p></div>
+  <div class="grid-3">
+   <article class="card"><div class="card-icon">🎯</div><h3>Our Mission</h3><p>Make cybersecurity awareness easier to understand and accessible to learners.</p></article>
+   <article class="card"><div class="card-icon">🔍</div><h3>Our Approach</h3><p>Combine educational tools, simple explanations and practice activities.</p></article>
+   <article class="card"><div class="card-icon">🤝</div><h3>Our Values</h3><p>Promote privacy, responsible technology use and informed online decisions.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section tool-section" id="faq">
+ <div class="container" style="max-width:850px">
+  <div class="section-head"><span class="eyebrow">HELP CENTRE</span><h2>Frequently Asked Questions</h2><p>Some quick answers about the current website.</p></div>
+  <div class="faq-item"><button class="faq-question">Is SCAMSHIELD AI a real AI scanner? <span>＋</span></button><div class="faq-answer">The current frontend uses local educational pattern checks. It does not connect to a real AI model. A secure backend and AI service integration will be needed for real AI analysis.</div></div>
+  <div class="faq-item"><button class="faq-question">Does the link checker verify a website online? <span>＋</span></button><div class="faq-answer">No. It checks common URL warning signs locally. It does not query live website reputation or threat-intelligence services.</div></div>
+  <div class="faq-item"><button class="faq-question">Where is my learning progress saved? <span>＋</span></button><div class="faq-answer">Progress is saved in local browser storage on this device. Clearing browser data may erase it. It is not a cloud account.</div></div>
+  <div class="faq-item"><button class="faq-question">Are premium courses available? <span>＋</span></button><div class="faq-answer">Not yet. Premium courses and school plans are marked as coming soon. No payment is collected by this website.</div></div>
+  <div class="faq-item"><button class="faq-question">Can I trust a message if the scanner says low risk? <span>＋</span></button><div class="faq-answer">No automated result can guarantee a message is safe. Verify unexpected requests through the organisation's official contact details and never share OTPs or passwords.</div></div>
+  <div class="faq-item"><button class="faq-question">What should I do if I suspect a cybercrime in India? <span>＋</span></button><div class="faq-answer">Use the official National Cyber Crime Reporting Portal at cybercrime.gov.in. For urgent financial cyber fraud in India, call 1930. Contact your bank through its official channel if your account or money is involved.</div></div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container" style="max-width:760px">
+  <div class="section-head"><span class="eyebrow">GET IN TOUCH</span><h2>Contact & Feedback</h2><p>Share feedback about the website experience.</p></div>
+  <div class="tool-box">
+   <label class="field-label" for="feedbackName">Name (optional)</label><input id="feedbackName" maxlength="60" placeholder="Your name">
+   <label class="field-label" for="feedbackType">Feedback type</label>
+   <select id="feedbackType"><option>General feedback</option><option>Website issue</option><option>Learning content</option><option>Feature suggestion</option></select>
+   <label class="field-label" for="feedbackMessage">Your feedback</label><textarea id="feedbackMessage" maxlength="1500" placeholder="Write your feedback..."></textarea>
+   <button class="btn btn-primary full" id="feedbackBtn" style="margin-top:13px">Prepare Feedback Email</button>
+   <p class="notice">This opens your email application. No message is sent or stored by this website.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h3>🛡 SCAMSHIELD AI</h3><p>Your Digital Bodyguard. Helping people learn about online threats and develop safer digital habits.</p></div>
+   <div><h4>Explore</h4><a href="#tools">Security Tools</a><a href="#academy">Academy</a><a href="#quiz">Practice Quiz</a><a href="#teacher">Teacher Resources</a></div>
+   <div><h4>Information</h4><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#disclaimer">Disclaimer</a><a href="#faq">Help & FAQ</a></div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> SCAMSHIELD AI. All rights reserved. Educational awareness project.</div>
+ </div>
+</footer>
+
+<section class="section" id="legal" style="background:white;padding:35px 0">
+ <div class="container">
+  <div id="privacy"><h3>Privacy Policy</h3><p class="notice">This frontend does not require an account. Message and URL checks run locally in your browser. Learning progress is stored in browser local storage. Feedback opens your email application. Do not enter passwords, OTPs, banking information or other sensitive personal information into the tools. A future backend will need a full privacy policy describing its actual data handling.</p></div>
+  <div id="terms" style="margin-top:20px"><h3>Terms of Use</h3><p class="notice">Use this website for educational purposes. Do not rely on its results as professional cybersecurity advice or as proof that a message or website is safe. You are responsible for independently verifying important information.</p></div>
+  <div id="disclaimer" style="margin-top:20px"><h3>Disclaimer</h3><p class="notice">SCAMSHIELD AI is an educational frontend prototype. Its current scanner and URL checker are basic local demonstrations, not certified security products. Results may be incomplete or incorrect.</p></div>
+ </div>
+</section>
+
+<div class="modal" id="certificateModal">
+ <div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>Learning Certificate</h3><button class="btn btn-outline btn-small" onclick="closeCertificate()">✕ Close</button></div>
+  <div id="certificateArea" class="certificate">
+   <div style="font-size:42px">🛡️</div><p style="letter-spacing:3px;font-weight:800;color:#2563eb">SCAMSHIELD AI</p>
+   <h2>Certificate of Learning</h2>
+   <p>This is a browser-generated learning record for</p>
+   <div class="cert-name" id="certificateName">Learner</div>
+   <p>for exploring the SCAMSHIELD AI digital safety learning resources.</p>
+   <p style="margin-top:22px;font-size:12px;color:#64748b">Educational demonstration only • Not an accredited or independently verified certificate</p>
+   <p style="margin-top:18px;font-size:12px">Date: <span id="certificateDate"></span></p>
+  </div>
+  <label class="field-label" for="learnerName">Learner display name</label><input id="learnerName" maxlength="50" placeholder="Enter a display name">
+  <button class="btn btn-primary full" style="margin-top:12px" onclick="printCertificate()">Print Certificate</button>
+ </div>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
-        <div class="card-container">
+<script>
+"use strict";
 
-            <!-- STUDENT LEARNING -->
-            <article class="feature-card">
-                <h3>Student Learning</h3>
+/* ==========================================
+   SCAMSHIELD AI - FRONTEND APPLICATION
+   Browser-only prototype. No real backend.
+========================================== */
 
-                <p>
-                    Learn about phishing, fake websites, online fraud,
-                    social media scams and digital safety.
-                </p>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "scamshield_ai_progress_v1";
 
-                <a href="#student-learning">Explore Student Learning</a>
-            </article>
+function getProgress(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return {
+      attempts: Number(saved?.attempts) || 0,
+      best: Number(saved?.best) || 0,
+      scores: Array.isArray(saved?.scores) ? saved.scores : [],
+      lessons: Array.isArray(saved?.lessons) ? saved.lessons : [],
+      history: Array.isArray(saved?.history) ? saved.history : []
+    };
+  }catch(error){
+    return {attempts:0,best:0,scores:[],lessons:[],history:[]};
+  }
+}
+let progress = getProgress();
 
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+  }catch(error){
+    showToast("Could not save progress in this browser.");
+  }
+  updateDashboard();
+}
+function showToast(message){
+  const toast=$("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>toast.classList.remove("show"),2800);
+}
 
-            <!-- TEACHER DASHBOARD -->
-            <article class="feature-card">
-                <h3>Teacher Dashboard</h3>
+/* NAVIGATION */
+$("menuBtn").addEventListener("click",()=>{
+  $("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>$("navLinks").classList.remove("open"));
+});
 
-                <p>
-                    Access teaching resources, classroom activities
-                    and student learning materials.
-                </p>
+/* MESSAGE SCANNER - EDUCATIONAL HEURISTICS */
+const messagePatterns=[
+  {pattern:/urgent|immediately|act now|right now|within 24 hours/i,label:"Urgent pressure language"},
+  {pattern:/account.{0,25}(blocked|suspended|locked|closed)|suspended.{0,25}account/i,label:"Account suspension threat"},
+  {pattern:/otp|one.time password|verification code|login code/i,label:"Request or mention of a verification code"},
+  {pattern:/password|pin number|bank details|card details|cvv/i,label:"Sensitive account or payment information"},
+  {pattern:/click here|tap here|verify now|update now|confirm now/i,label:"Unexpected action request"},
+  {pattern:/you have won|lottery|prize money|lucky winner|claim your reward/i,label:"Unexpected prize or reward claim"},
+  {pattern:/send money|pay now|processing fee|transfer funds|gift card/i,label:"Unusual payment request"},
+  {pattern:/police case|arrest warrant|legal action|your parcel is seized/i,label:"Threatening or intimidating language"},
+  {pattern:/free gift|guaranteed profit|double your money|risk.free investment/i,label:"Unrealistic offer or guarantee"},
+  {pattern:/remote access|install this app|screen sharing/i,label:"Request for device access"}
+];
 
-                <a href="#teacher-dashboard">Explore Teacher Dashboard</a>
-            </article>
+$("scanMessageBtn").addEventListener("click",()=>{
+  const message=$("messageInput").value.trim();
+  const result=$("messageResult");
+  if(!message){
+    showResult(result,"warn","Please enter a message to analyse.");
+    return;
+  }
+  let matches=messagePatterns.filter(item=>item.pattern.test(message));
+  let level=matches.length>=3?"bad":matches.length>=1?"warn":"good";
+  let heading=matches.length>=3?"Several warning signs detected":matches.length>=1?"Potential warning signs detected":"No common warning patterns detected";
+  let list=matches.length
+    ? "<ul>"+matches.map(item=>"<li>"+escapeHTML(item.label)+"</li>").join("")+"</ul>"
+    : "<p>No matching patterns were found. This does not prove the message is genuine or safe.</p>";
+  showResult(result,level,"<strong>"+heading+"</strong><p>Potential indicators found: "+matches.length+"</p>"+list+"<p><b>Safety advice:</b> Verify the sender independently. Never share passwords, OTPs or payment details in response to an unexpected message.</p>",true);
+});
 
+/* LINK CHECKER - LOCAL URL FORMAT CHECKS */
+$("checkUrlBtn").addEventListener("click",()=>{
+  const raw=$("urlInput").value.trim();
+  const result=$("urlResult");
+  if(!raw){
+    showResult(result,"warn","Please enter a URL.");
+    return;
+  }
+  let url;
+  try{
+    url=new URL(/^https?:\/\//i.test(raw)?raw:"https://"+raw);
+    if(!["http:","https:"].includes(url.protocol)) throw new Error();
+  }catch(error){
+    showResult(result,"bad","This does not look like a valid web URL. Check the spelling and format.");
+    return;
+  }
+  let flags=[];
+  const host=url.hostname.toLowerCase();
+  if(url.protocol!=="https:") flags.push("The address does not use HTTPS encryption.");
+  if(host.startsWith("xn--")||host.includes(".xn--")) flags.push("The domain uses an internationalised/punycode label.");
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push("The address uses a numeric IP address instead of a typical domain name.");
+  if(host.split(".").length>=5) flags.push("The domain contains several subdomain levels.");
+  if(host.includes("@")) flags.push("The address contains an @ character in the hostname.");
+  if(url.username||url.password) flags.push("The URL contains embedded login information.");
+  if(host.length>45) flags.push("The domain name is unusually long.");
+  if(url.href.length>180) flags.push("The full URL is unusually long.");
+  if(/login|verify|secure|account|update|banking|wallet/i.test(url.pathname+" "+url.hostname)) flags.push("The address contains words sometimes used in account-related lures. This alone does not prove fraud.");
+  let level=flags.length>=3?"bad":flags.length>=1?"warn":"good";
+  let heading=flags.length>=3?"Multiple URL warning signs":flags.length?"Some URL warning signs":"No basic URL-format warning signs found";
+  let list=flags.length?"<ul>"+flags.map(f=>"<li>"+escapeHTML(f)+"</li>").join("")+"</ul>":"<p>No basic format indicators were detected. This is not a safety certification.</p>";
+  showResult(result,level,"<strong>"+heading+"</strong><p>Domain inspected: <b>"+escapeHTML(host)+"</b></p>"+list+"<p><b>Remember:</b> HTTPS does not prove a website is legitimate. Verify the exact domain through an official source.</p>",true);
+});
 
-            <!-- QUIZZES -->
-            <article class="feature-card">
-                <h3>Interactive Quizzes</h3>
+function showResult(element,type,content,isHTML=false){
+  element.className="result show "+type;
+  element.innerHTML=isHTML?content:escapeHTML(content);
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
 
-                <p>
-                    Test your scam awareness knowledge through
-                    educational quizzes and challenges.
-                </p>
+/* LESSONS */
+function toggleLesson(id){
+  const element=$(id);
+  if(element) element.classList.toggle("open");
+}
+function openLesson(id){
+  document.querySelectorAll(".lesson-content").forEach(el=>el.classList.remove("open"));
+  const lesson=$(id);
+  if(lesson){
+    lesson.classList.add("open");
+    $("lessons").scrollIntoView({behavior:"smooth"});
+  }
+}
+function completeLesson(number){
+  if(!progress.lessons.includes(number)){
+    progress.lessons.push(number);
+    saveProgress();
+    showToast("Lesson marked as complete!");
+  }else{
+    showToast("You have already completed this lesson.");
+  }
+}
 
-                <a href="#quizzes">Explore Quizzes</a>
-            </article>
+/* QUIZ QUESTION BANK */
+const questions=[
+ {q:"What is phishing?",a:["A type of computer screen","A trick to steal information by pretending to be trusted","A method of charging a phone","A safe browsing mode"],c:1,e:"Phishing uses deceptive messages or websites to trick people into sharing information."},
+ {q:"Should you share an OTP with someone who calls unexpectedly?",a:["Yes, if they sound official","Only with a friend","No, never share it","Only during the day"],c:2,e:"An OTP is private. Do not share it with callers or message senders."},
+ {q:"What is a strong password habit?",a:["Use the same password everywhere","Use long, unique passwords","Use your birth date","Write it in a public profile"],c:1,e:"Long, unique passwords reduce the risk of one compromised account affecting others."},
+ {q:"What does HTTPS tell you?",a:["The website is guaranteed genuine","The site uses an encrypted connection","The site cannot contain scams","The site is government approved"],c:1,e:"HTTPS encrypts the connection but does not prove that the website itself is trustworthy."},
+ {q:"You receive an unexpected prize message asking for a fee. What should you do?",a:["Pay quickly","Send your bank details","Treat it as suspicious and verify independently","Forward it to everyone"],c:2,e:"Unexpected prizes combined with payment requests are a common warning sign."},
+ {q:"What should you do before clicking an unexpected link?",a:["Check the sender and destination independently","Click quickly","Disable security settings","Share it publicly"],c:0,e:"Verify the message and website through a known official channel."},
+ {q:"What is multi-factor authentication?",a:["Using multiple usernames","An additional account verification step","Sharing a password","Deleting old messages"],c:1,e:"Multi-factor authentication adds another layer of account protection."},
+ {q:"What is a digital footprint?",a:["A mark on a keyboard","The information trail you leave online","A computer virus","A Wi-Fi password"],c:1,e:"Posts, comments and other online activity can form part of your digital footprint."},
+ {q:"A caller claims to be from your bank and asks for your PIN. What should you do?",a:["Tell them the PIN","Ask them to wait and send it later","End the call and contact the bank through its official number","Post the PIN online"],c:2,e:"Contact your bank independently using its official contact details."},
+ {q:"What should you do with an unknown attachment?",a:["Open it immediately","Check its source and avoid unexpected files","Forward it to classmates","Disable antivirus"],c:1,e:"Unexpected attachments may contain harmful content. Verify the sender first."},
+ {q:"Why should you update your software?",a:["Updates can fix security weaknesses","Updates reveal passwords","Updates make scams impossible","Updates remove the need for backups"],c:0,e:"Updates often include important security fixes."},
+ {q:"Which is a safer way to visit your bank online?",a:["Use a link from a random message","Search for a prize link","Type the official address or use a trusted bookmark","Use any similar-looking domain"],c:2,e:"Use a known official address instead of links in unexpected messages."},
+ {q:"What is social engineering?",a:["Building a social media page","Manipulating people into revealing information or taking actions","Repairing a network","Writing computer code"],c:1,e:"Social engineering targets human decisions and trust."},
+ {q:"A website address has a misspelled brand name. What should you do?",a:["Trust it anyway","Check the exact official domain","Enter your password to test it","Share your details"],c:1,e:"Lookalike domains are sometimes used to imitate trusted organisations."},
+ {q:"What is the safest response to an unexpected request for remote access?",a:["Allow it immediately","Ask a stranger to control your device","Do not grant access; verify independently","Share your screen password"],c:2,e:"Unsolicited remote-access requests can put your device and information at risk."},
+ {q:"What should you do if you think your password was exposed?",a:["Keep using it","Change it through the official service and review account security","Send it to a friend","Post it for help"],c:1,e:"Change the compromised password and check account recovery and sign-in settings."},
+ {q:"Why should you avoid reusing passwords?",a:["It makes passwords shorter","One leaked password could put several accounts at risk","It improves privacy","It blocks phishing"],c:1,e:"Unique passwords limit the impact of a password leak."},
+ {q:"What is a suspicious urgency tactic?",a:["A normal school timetable","A message pressuring you to act immediately","A weather update","A saved contact"],c:1,e:"Scammers may use urgency to discourage careful checking."},
+ {q:"What should you do before sharing a news story?",a:["Check reliable sources","Believe the headline only","Share it without reading","Trust every forwarded message"],c:0,e:"Check the source and compare important claims with reliable reporting."},
+ {q:"What is the purpose of a backup?",a:["To make passwords public","To keep a recoverable copy of important data","To increase spam","To disable updates"],c:1,e:"Backups can help recover information after loss or device problems."},
+ {q:"Which information should remain private?",a:["A public weather forecast","Your OTP and account password","A public library address","A school holiday date"],c:1,e:"Passwords and OTPs should never be shared."},
+ {q:"What does a padlock icon in a browser mainly indicate?",a:["The business is honest","The connection is encrypted","The website has no malware","The product is genuine"],c:1,e:"The padlock indicates a secure connection, not the honesty of the website owner."},
+ {q:"What should you do with a suspicious social media account?",a:["Send personal details","Report or block it using platform tools","Share your password","Follow every link"],c:1,e:"Use the platform's reporting and blocking options where appropriate."},
+ {q:"Why should you review app permissions?",a:["To let every app access everything","To limit access to information an app does not need","To share your contacts publicly","To disable your phone"],c:1,e:"Grant apps only the permissions needed for their features."},
+ {q:"What is a safe public Wi-Fi habit?",a:["Access sensitive accounts without care","Avoid sensitive activity on untrusted networks","Share your passwords with others","Turn off device updates forever"],c:1,e:"Be cautious on public networks and use official secure apps and websites."},
+ {q:"A message asks you to install an unfamiliar app to receive money. What is wise?",a:["Install it immediately","Verify the request through official channels","Give it all permissions","Share the installation link"],c:1,e:"Unfamiliar apps and unexpected money requests deserve careful verification."},
+ {q:"What should you do if you accidentally share a password?",a:["Ignore it","Change it through the official service as soon as possible","Share it again","Delete your browser"],c:1,e:"Change the password and check the account's security activity."},
+ {q:"What is identity theft?",a:["Changing a profile picture","Someone using another person's personal information dishonestly","Updating an app","Creating a new folder"],c:1,e:"Identity theft involves misuse of personal information."},
+ {q:"What is the safest way to verify a delivery message?",a:["Use the message's unfamiliar payment link","Check the delivery company's official app or website","Send an OTP to the sender","Install a random tracking app"],c:1,e:"Use the official delivery service rather than a link in an unexpected message."},
+ {q:"What is a scam warning sign in an investment offer?",a:["Clear information about risks","Guaranteed high returns with no risk","Independent regulation details","Time to review the offer"],c:1,e:"Promises of guaranteed high returns with no risk are a major warning sign."},
+ {q:"What should you do if a stranger asks for a verification code?",a:["Share it","Do not share it","Send a screenshot","Post it in a group"],c:1,e:"Verification codes are private and should not be shared."},
+ {q:"What is the safest way to download software?",a:["From an unknown pop-up","From the official app store or developer source","From a random file-sharing message","From a suspicious shortened link"],c:1,e:"Use trusted official sources and check the publisher."},
+ {q:"What should you do when a message contains unusual spelling and a suspicious link?",a:["Treat it carefully and verify independently","Trust it because it has a logo","Enter your details","Forward it as confirmed news"],c:0,e:"Spelling issues and unexpected links can be warning signs, though neither proves a scam alone."},
+ {q:"What is the purpose of privacy settings on social media?",a:["To control who can see certain information","To guarantee no one can scam you","To publish all personal details","To remove the internet"],c:0,e:"Privacy settings help manage the audience for your content and profile."},
+ {q:"What should you do if money was sent to a suspected scammer in India?",a:["Wait several weeks","Contact your bank immediately and call 1930 for urgent financial cyber fraud","Send more money to recover it","Share your PIN with a caller"],c:1,e:"Contact your bank through official channels and call 1930 promptly for urgent financial cyber fraud."}
+];
 
-        </div>
+let quizQuestions=[],quizIndex=0,quizPoints=0,answered=false,selectedAnswer=null;
 
+function startQuiz(){
+  quizQuestions=[...questions].sort(()=>Math.random()-.5).slice(0,10);
+  quizIndex=0;quizPoints=0;
+  $("quizStart").classList.add("hidden");
+  $("quizFinished").classList.add("hidden");
+  $("quizPlay").classList.remove("hidden");
+  renderQuestion();
+}
+function renderQuestion(){
+  answered=false;selectedAnswer=null;
+  const q=quizQuestions[quizIndex];
+  $("questionCount").textContent=`Question ${quizIndex+1} of ${quizQuestions.length}`;
+  $("quizScore").textContent=`Score: ${quizPoints}`;
+  $("quizProgress").style.width=`${(quizIndex/quizQuestions.length)*100}%`;
+  $("questionText").textContent=q.q;
+  $("quizFeedback").className="quiz-feedback";
+  $("quizFeedback").textContent="";
+  $("nextQuestionBtn").disabled=true;
+  $("nextQuestionBtn").textContent=quizIndex===quizQuestions.length-1?"Finish Quiz":"Next Question →";
+  $("answerList").innerHTML="";
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="answer-option";
+    button.textContent=String.fromCharCode(65+index)+". "+answer;
+    button.addEventListener("click",()=>chooseAnswer(index));
+    $("answerList").appendChild(button);
+  });
+}
+function chooseAnswer(index){
+  if(answered)return;
+  answered=true;selectedAnswer=index;
+  const q=quizQuestions[quizIndex];
+  const buttons=[...$("answerList").children];
+  buttons.forEach((button,i)=>{
+    button.disabled=true;
+    if(i===q.c)button.classList.add("correct");
+    else if(i===index)button.classList.add("incorrect");
+  });
+  if(index===q.c)quizPoints++;
+  const feedback=$("quizFeedback");
+  feedback.className="quiz-feedback show";
+  feedback.style.background=index===q.c?"#ecfdf5":"#fef2f2";
+  feedback.style.color=index===q.c?"#065f46":"#991b1b";
+  feedback.innerHTML="<b>"+(index===q.c?"Correct!":"Not quite.")+"</b> "+escapeHTML(q.e);
+  $("quizScore").textContent=`Score: ${quizPoints}`;
+  $("nextQuestionBtn").disabled=false;
+}
+function nextQuestion(){
+  if(!answered)return;
+  quizIndex++;
+  if(quizIndex<quizQuestions.length)renderQuestion();
+  else finishQuiz();
+}
+function finishQuiz(){
+  $("quizPlay").classList.add("hidden");
+  $("quizFinished").classList.remove("hidden");
+  $("quizProgress").style.width="100%";
+  $("finalScore").textContent=quizPoints+"/10";
+  $("finalMessage").textContent=quizPoints>=9?"Excellent work! You have a strong understanding of these topics.":quizPoints>=7?"Good work! Review the explanations and keep learning.":"Keep practising. Review the lessons and try another attempt.";
+  progress.attempts++;
+  progress.scores.push(quizPoints);
+  progress.best=Math.max(progress.best,quizPoints);
+  progress.history.unshift({score:quizPoints,date:new Date().toLocaleString()});
+  progress.history=progress.history.slice(0,8);
+  saveProgress();
+}
+function exitQuiz(){
+  $("quizPlay").classList.add("hidden");
+  $("quizFinished").classList.add("hidden");
+  $("quizStart").classList.remove("hidden");
+}
+$("startQuizBtn").addEventListener("click",startQuiz);
+$("retryQuizBtn").addEventListener("click",startQuiz);
+$("nextQuestionBtn").addEventListener("click",nextQuestion);
+$("quitQuizBtn").addEventListener("click",exitQuiz);
 
-        <!-- STUDENT LEARNING DETAILS -->
-        <div class="academy-content" id="student-learning">
+/* DASHBOARD */
+function updateDashboard(){
+  const attempts=progress.attempts;
+  const average=progress.scores.length
+    ?Math.round(progress.scores.reduce((a,b)=>a+b,0)/progress.scores.length*10):0;
+  const lessonCount=progress.lessons.length;
+  const totalProgress=Math.round((lessonCount/6)*100);
+  $("dashAttempts").textContent=attempts;
+  $("dashBest").textContent=progress.best+"/10";
+  $("dashLessons").textContent=lessonCount+"/6";
+  $("dashAverage").textContent=average+"%";
+  $("learningProgress").style.width=totalProgress+"%";
+  $("progressLabel").textContent=totalProgress+"% lessons completed";
+  $("quizHistory").innerHTML=progress.history.length
+    ?progress.history.map(item=>`<p style="padding:8px 0;border-bottom:1px solid #334155">Score: <b>${item.score}/10</b> · ${escapeHTML(item.date)}</p>`).join("")
+    :"No attempts yet. Take a quiz to see your results here.";
+}
+function resetProgress(){
+  if(!confirm("Are you sure you want to reset your saved learning progress on this browser?"))return;
+  progress={attempts:0,best:0,scores:[],lessons:[],history:[]};
+  saveProgress();
+  showToast("Your local learning progress has been reset.");
+}
 
-            <h3>Student Learning Centre</h3>
+/* CERTIFICATE DEMO */
+function openCertificate(){
+  $("certificateModal").classList.add("show");
+  $("certificateDate").textContent=new Date().toLocaleDateString();
+  $("certificateName").textContent=$("learnerName").value.trim()||"Learner";
+}
+function closeCertificate(){
+  $("certificateModal").classList.remove("show");
+}
+function printCertificate(){
+  const name=$("learnerName").value.trim();
+  if(!name){
+    showToast("Enter a display name first.");
+    $("learnerName").focus();
+    return;
+  }
+  $("certificateName").textContent=name;
+  $("certificateDate").textContent=new Date().toLocaleDateString();
+  window.print();
+}
+$("certificateModal").addEventListener("click",event=>{
+  if(event.target===$("certificateModal"))closeCertificate();
+});
 
-            <p>
-                Build your digital safety knowledge through simple
-                lessons and practical examples.
-            </p>
+/* FAQ */
+document.querySelectorAll(".faq-question").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const answer=button.nextElementSibling;
+    answer.classList.toggle("open");
+    button.querySelector("span").textContent=answer.classList.contains("open")?"−":"＋";
+  });
+});
 
-            <ul>
-            <ul>
-    <li><a href="#lesson-scams">Introduction to Online Scams</a></li>
-    <li><a href="#lesson-phishing">How to Identify Phishing Messages</a></li>
-    <li><a href="#lesson-websites">Fake Websites and Suspicious Links</a></li>
-    <li><a href="#lesson-social">Social Media Safety</a></li>
-    <li><a href="#lesson-privacy">Protecting Personal Information</a></li>
-    <li><a href="#lesson-payments">Safe Online Payments</a></li>
-</ul>
-            </ul>
+/* FEEDBACK - OPENS EMAIL APP */
+$("feedbackBtn").addEventListener("click",()=>{
+  const message=$("feedbackMessage").value.trim();
+  if(!message){
+    showToast("Please write your feedback first.");
+    $("feedbackMessage").focus();
+    return;
+  }
+  const name=$("feedbackName").value.trim()||"Not provided";
+  const type=$("feedbackType").value;
+  const subject=encodeURIComponent("SCAMSHIELD AI - "+type);
+  const body=encodeURIComponent("Name: "+name+"\nFeedback type: "+type+"\n\n"+message);
+  window.location.href="mailto:?subject="+subject+"&body="+body;
+});
 
-        </div>
-
-
-        <!-- TEACHER DETAILS -->
-        <div class="academy-content" id="teacher-dashboard">
-
-            <h3>Teacher Resource Centre</h3>
-
-            <p>
-                Help students develop responsible and safe online habits.
-            </p>
-
-            <ul>
-                <li>Cybersecurity Teaching Resources</li>
-                <li>Classroom Scam Awareness Activities</li>
-                <li>Student Learning Materials</li>
-                <li>Quiz and Assessment Ideas</li>
-                <li>Digital Safety Lesson Plans</li>
-            </ul>
-
-        </div>
-
-
-        <!-- QUIZ DETAILS -->
-        <div class="academy-content" id="quizzes">
-
-            <h3>Test Your Knowledge</h3>
-
-            <p>
-                Learn through quizzes, activities and educational challenges.
-            </p>
-
-            <ul>
-                <li>Phishing Awareness Quiz</li>
-                <li>Online Safety Challenge</li>
-                <li>Scam Identification Quiz</li>
-                <li>Digital Citizenship Quiz</li>
-            </ul>
-
-            <p>
-                Learning certificates and progress tracking
-                can be added in a future version.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT US -->
-    <section class="about-section" id="about">
-
-        <h2>About SCAMSHIELD AI</h2>
-
-        <p>
-            SCAMSHIELD AI is a digital safety platform designed to
-            help people recognise online scams and understand
-            cybersecurity through educational resources and tools.
-        </p>
-
-        <p>
-            Our mission is simple: make the internet a safer place
-            through awareness, knowledge and technology.
-        </p>
-
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer>
-
-        <h3>SCAMSHIELD AI</h3>
-
-        <p>Stay Alert. Stay Protected.</p>
-
-        <p>
-            Learn about scams. Recognise the warning signs.
-            Make safer online decisions.
-        </p>
-
-        <p>© 2026 SCAMSHIELD AI. All rights reserved.</p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-     <script src="questions.js"></script>
-    <script src="script.js"></script>
-
+/* INITIALISE */
+$("year").textContent=new Date().getFullYear();
+updateDashboard();
+</script>
 </body>
 </html>
